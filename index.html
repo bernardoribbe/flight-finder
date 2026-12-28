@@ -6,75 +6,144 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Cheap Flight Finder</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc917'/%3E%3Cpath d='M7 24 24 7M12 7h12v12' stroke='%23191a1c' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M7 24 24 7M12 7h12v12' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
 <style>
-:root{--sign:#ffc917;--ink:#191a1c;--soft:#5a5e66;--line:#d5d8dd;--bg:#eef0f3;--card:#fff;--warn:#8a3b00;--focus:#0b57d0;color-scheme:light}
+:root{--ink:#0b0d10;--soft:#56616d;--edge:#7f8b98;--hair:#d3dbe3;--ice:#dcebf8;--blue:#5f93c4;--warn:#8a3b00;--focus:#0b57d0;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
-.wrap{max-width:820px;margin:0 auto;padding:0 16px}
-header{background:var(--sign);padding:20px 0 32px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.15;margin:0;font-weight:700;letter-spacing:-.02em}
-h2{font-size:1.45rem;line-height:1.25;margin:0 0 4px}
-h3{font-size:1.1rem;margin:28px 0 8px}
-form{background:var(--card);border-radius:12px;padding:20px;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+html{background:#fbfcfd}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;letter-spacing:-.011em;background:linear-gradient(#d3dee8 0,#e3e9ef 420px,#f1f4f7 900px,#fbfcfd 1500px) no-repeat}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+header{position:relative;overflow:hidden;padding:18px 0 8px}
+.sky{position:absolute;inset:0 0 auto;height:430px;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 35%,#000 60%,transparent);mask:linear-gradient(transparent,#000 35%,#000 60%,transparent)}
+.sky svg{width:100%;height:100%;display:block}
+header .wrap{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(1.45rem,6vw,2rem);line-height:1.15;margin:0;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(1.6rem,6.5vw,2.1rem);line-height:1.15;margin:0 0 6px;font-weight:600;letter-spacing:-.035em}
+h3{font-size:1.15rem;margin:34px 0 4px;font-weight:600;letter-spacing:-.02em}
+.plane{display:block;width:min(100%,520px);margin:18px auto 14px;height:auto}
+form,.card,.msg{background:linear-gradient(#ffffffa8,#fffffff2);border:1px solid #fff;border-radius:28px;box-shadow:0 14px 34px -18px #41566b52,inset 0 0 22px #ffffffa6}
+form{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .full{grid-column:1/-1}
-label,legend{display:block;font-weight:600;font-size:1rem;margin-bottom:4px;padding:0}
+label,legend{display:block;font-weight:500;font-size:.95rem;color:var(--soft);margin-bottom:6px;padding:0}
 fieldset{border:0;padding:0;margin:0;min-width:0}
-input,select,button{font:inherit;color:inherit}
-input:not([type=checkbox]):not([type=radio]),select{width:100%;min-width:0;min-height:50px;padding:8px 12px;border:1.5px solid #858b95;border-radius:8px;background:#fff}
-.top select{width:auto;min-height:44px;border-color:var(--ink);background:transparent}
+input,select,button{font:inherit;letter-spacing:inherit;color:inherit}
+input:not([type=checkbox]):not([type=radio]),select{width:100%;min-width:0;min-height:54px;padding:8px 14px;border:1px solid var(--edge);border-radius:16px;background:#fff}
+select{appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%230b0d10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center}
+.top select{width:auto;min-height:44px;border-radius:99px;border-color:#fff;background-color:#ffffffb8}
+::placeholder{color:#67727e;opacity:1}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.route{display:grid;grid-template-columns:1fr;position:relative;gap:10px}
+.route .cell{background:#fff;border:1px solid var(--edge);border-radius:20px;padding:10px 72px 8px 16px}
+.route .cell:focus-within{outline:3px solid var(--focus);outline-offset:1px}
+.route label{margin:0}
+.route input:not([type=checkbox]):not([type=radio]){border:0;padding:0;min-height:36px;font-size:1.45rem;font-weight:500;letter-spacing:-.03em;background:none;outline:0;border-radius:0}
+.swap{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--hair);background:#fff;box-shadow:0 6px 16px -8px #41566b80;cursor:pointer;display:grid;place-items:center}
+.swap:hover{background:#f1f5f9}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
-.check{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:44px;cursor:pointer}
-.check input{width:22px;height:22px;accent-color:var(--ink);flex:none}
-.hint{color:var(--soft);font-size:.92rem;margin:4px 0 0}
-.btn{min-height:46px;padding:9px 16px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
-.btn:hover{background:#f3f4f6}
-.main{background:var(--ink);color:#fff}.main:hover{background:#3a3c40}
-.go{width:100%;min-height:58px;justify-content:center;font-size:1.15rem}
+.pair span{color:var(--soft)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#e6ecf2;border-radius:18px;padding:4px}
+.seg label{margin:0;position:relative}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:46px;border-radius:14px;color:var(--ink);text-align:center;line-height:1.2;font-size:1rem}
+.seg input:checked+span{background:#fff;font-weight:600;box-shadow:0 3px 10px -4px #41566b80}
+.seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:1px}
+.check{display:flex;gap:12px;align-items:center;margin:0;min-height:44px;cursor:pointer;color:var(--ink);font-size:1rem}
+.check input{width:22px;height:22px;accent-color:#000;flex:none}
+.hint{color:var(--soft);font-size:.93rem;line-height:1.45;margin:6px 0 0}
+.btn{min-height:50px;padding:10px 22px;border-radius:99px;border:1px solid var(--edge);background:#fff;font-weight:500;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center;line-height:1.25}
+.btn:hover{background:#f1f5f9}
+.main{background:#000;border-color:#000;color:#fff}.main:hover{background:#2a2e33}
+.go{min-height:60px;font-size:1.1rem}
 .btn:disabled{opacity:.6;cursor:wait}
-details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
-main.wrap{padding-top:28px;padding-bottom:48px}
-.msg{background:var(--card);border-radius:12px;padding:20px}
-.pick{margin-bottom:8px}.pick p{margin:6px 0}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
-.week{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px;text-align:left;cursor:pointer;min-height:74px}
-.week b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
-.week span{font-size:.88rem;color:var(--soft)}
-.week.low{background:var(--sign);border-color:var(--sign)}.week.low span{color:var(--ink)}
-.week[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.week:disabled{cursor:default;opacity:.7}
-.list{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px}
-.card{background:var(--card);border-radius:12px;padding:18px 20px}
-.head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.head h4{margin:0;font-size:1.15rem;line-height:1.3}
-.price{text-align:right;font-size:1.5rem;font-weight:700;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
-.price small{display:block;font-size:.85rem;font-weight:500;color:var(--soft)}
-.tag{display:inline-block;background:var(--sign);padding:1px 9px;border-radius:5px;font-size:.9rem;font-weight:600;margin-bottom:6px}
-.leg{margin:12px 0 0}.leg b{font-variant-numeric:tabular-nums}.leg div{color:var(--soft);font-size:.96rem}
-.bags{margin:10px 0 0;font-size:.96rem}
-.warn{margin:8px 0 0;padding:0 0 0 20px;color:var(--warn);font-weight:500;font-size:.96rem}
-.acts{margin-top:14px}
-footer{color:var(--soft);font-size:.92rem;padding-bottom:40px}
-@media(max-width:600px){.dates{grid-template-columns:1fr;gap:4px}form{grid-template-columns:1fr;padding:16px}.head{gap:10px}.card{padding:16px}.acts .btn{width:100%;justify-content:center}}
+summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+main.wrap{padding-top:20px;padding-bottom:40px}
+.msg{padding:18px 20px;margin:0}
+.pick{padding:22px 22px 18px}.pick p{margin:6px 0;color:var(--soft)}.pick p:first-of-type{color:var(--ink)}
+.weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.week{background:#ffffffd9;border:1px solid #fff;border-radius:20px;padding:12px 14px;text-align:left;cursor:pointer;min-height:76px;box-shadow:0 8px 20px -14px #41566b80}
+.week b{display:block;font-size:1.15rem;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.week span{font-size:.87rem;line-height:1.3;color:var(--soft);display:block}
+.week.low{background:#cfe4f7;border-color:#cfe4f7}.week.low span{color:#33475a}
+.week[aria-pressed=true]{outline:2px solid #000}
+.week:focus-visible{outline:3px solid var(--focus)}
+.week:disabled{cursor:default;opacity:.65}
+.list{list-style:none;padding:0;margin:12px 0;display:grid;gap:16px}
+.card{padding:20px 22px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.chead h4{margin:0;font-size:1.2rem;font-weight:600;letter-spacing:-.025em;line-height:1.25}
+.tag{flex:none;background:var(--ice);color:#1d3f5f;padding:4px 12px;border-radius:99px;font-size:.88rem;font-weight:500}
+.leg+.leg{border-top:1px solid var(--hair);margin-top:16px;padding-top:16px}
+.legd{margin:0 0 4px;font-size:.95rem;color:var(--soft)}
+.times{display:flex;align-items:center;gap:10px}
+.times b{font-size:clamp(1.55rem,7vw,1.9rem);line-height:1.2;font-weight:500;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.times sup{font-size:.85rem;letter-spacing:0;font-weight:500;color:var(--soft);margin-left:2px}
+.dots{flex:1;height:0;border-top:2px dotted #a9b5c0}
+.logos{display:flex;gap:4px}
+.logos span{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px -5px #41566b73;overflow:hidden}
+.logos img{width:26px;height:26px;object-fit:contain;display:block}
+.ends{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;font-size:.95rem;color:var(--soft);line-height:1.35}
+.ends>:last-child{text-align:right}.ends i{font-style:normal;color:var(--ink);text-align:center}
+.ends small{display:block;font-size:.9rem}
+.via{margin:6px 0 0;font-size:.92rem;color:var(--soft)}
+.bags{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:.95rem;color:var(--soft)}
+.bags li{display:flex;align-items:center;gap:7px}.bags svg{color:var(--blue)}
+.warn{list-style:disc;margin:14px 0 0;padding:12px 14px 12px 32px;border-radius:16px;background:#fdf1e4;color:var(--warn);font-size:.95rem;line-height:1.4}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px dotted #b9c4ce;margin:18px -22px 0;padding:14px 22px 0}
+.total b{font-size:1.55rem;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.acts{display:grid;gap:10px;margin-top:14px}.acts .btn{min-height:56px;width:100%}
+.also{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:0 20px;font-size:.95rem}.also a{color:var(--ink);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;text-decoration-color:#9aa6b2}
+.ask{border-top:1px solid var(--hair);margin-top:6px;padding-top:4px}.ask .row{padding:4px 0 6px}.ask .btn{font-size:.95rem;min-height:46px;padding:8px 18px}
+footer{color:var(--soft);font-size:.92rem;padding-bottom:44px}
+@media(max-width:600px){form{grid-template-columns:1fr}.full{grid-column:auto}.dates{grid-template-columns:1fr;gap:4px}.weeks{grid-template-columns:1fr 1fr}.ask .btn{width:100%}.plane{margin:14px auto 10px}}
+@media(min-width:601px){.route{grid-template-columns:1fr 1fr;gap:12px}.route .cell{padding-right:34px}.route .cell:last-of-type{padding-left:40px;padding-right:14px}.swap{right:auto;left:50%;transform:translate(-50%,-50%)}form{padding:22px;gap:18px 16px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<header>
+<div class="sky" aria-hidden="true"><svg preserveAspectRatio="none"><filter id="cl" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0045 .011" numOctaves="5" seed="11"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.02"/></filter><rect width="100%" height="100%" filter="url(#cl)"/></svg></div>
+<div class="wrap">
   <div class="top"><h1 data-t="title"></h1>
     <select id="lang" aria-label="Language"><option value="en">English</option><option value="pt">Português</option><option value="de">Deutsch</option></select></div>
+  <svg class="plane" viewBox="0 0 620 178" aria-hidden="true">
+    <defs>
+      <linearGradient id="fu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fbfdff"/><stop offset=".78" stop-color="#d5dfe9"/><stop offset="1" stop-color="#a9b9c8"/></linearGradient>
+      <linearGradient id="fi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb0de"/><stop offset="1" stop-color="#2f6ca8"/></linearGradient>
+      <linearGradient id="wi" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c7d5"/><stop offset=".55" stop-color="#dfe7ef"/><stop offset="1" stop-color="#f7fafc"/></linearGradient>
+      <linearGradient id="en" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9fc"/><stop offset=".55" stop-color="#cfdae5"/><stop offset="1" stop-color="#8fa2b5"/></linearGradient>
+      <filter id="sh" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <ellipse cx="320" cy="164" rx="210" ry="6" fill="#5d7488" opacity=".28" filter="url(#sh)"/>
+    <path d="M352 84 296 52c-4-2-9-2-12-1l-8 2 38 32z" fill="#c3d0dc"/>
+    <path d="M36 74 14 12c-1-4 1-6 5-6h26c6 0 10 2 14 7l62 63z" fill="url(#fi)"/>
+    <path d="M22 34h52l14 14H27z" fill="#fff" opacity=".28"/>
+    <path d="M24 82C60 73 110 70 170 70h330c44 0 78 9 98 25 5 4 5 8 0 11-18 11-54 17-98 17H232C150 123 84 108 26 91c-6-2-7-7-2-9z" fill="url(#fu)"/>
+    <path d="M26 91c58 17 124 32 206 32h268c44 0 80-6 98-17-30 6-60 8-100 8H240C160 114 90 103 26 91z" fill="#4d86bd" opacity=".55"/>
+    <path d="M164 89h344" stroke="#4a6076" stroke-width="5.5" stroke-dasharray="4 7" stroke-linecap="butt"/>
+    <path d="M556 85c10 2 19 5 26 9l-20 1c-4 0-7-4-6-10z" fill="#22303d"/>
+    <g fill="none" stroke="#9fb0c0" stroke-width="1.2"><rect x="520" y="82" width="12" height="25" rx="3"/><rect x="142" y="80" width="10" height="23" rx="3"/></g>
+    <path d="m92 92-62 12c-5 1-8 0-6-3l8-7 42-10z" fill="url(#wi)" stroke="#a9b8c6" stroke-width=".8"/>
+    <path d="M330 126h54c12 0 18 5 18 12s-6 13-18 13h-44c-12 0-22-6-22-13 0-6 4-12 12-12z" fill="url(#en)"/><ellipse cx="394" cy="138.500" rx="7" ry="11.500" fill="#33475a"/>
+    <path d="M388 110 210 157c-8 2-14 3-20 2l-10-20c-1-3 3-4 6-1l14 13 104-41c26-8 58-10 84 0z" fill="url(#wi)" stroke="#a9b8c6" stroke-width=".8"/>
+  </svg>
   <form id="f">
-    <div><label for="from" data-t="from"></label><input id="from" required maxlength="100" autocomplete="off" data-p="fromP"></div>
-    <div><label for="to" data-t="to"></label><input id="to" maxlength="100" autocomplete="off" data-p="toP"><p class="hint" data-t="toH"></p></div>
+    <div class="route full">
+      <div class="cell"><label for="from" data-t="from"></label><input id="from" required maxlength="100" autocomplete="off" data-p="fromP"></div>
+      <div class="cell"><label for="to" data-t="to"></label><input id="to" maxlength="100" autocomplete="off" data-p="toP"></div>
+      <button type="button" class="swap" id="swap" data-a="swapA"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 3v13M3 12.500 6.500 16 10 12.500M13.500 17V4M10 7.500 13.500 4 17 7.500"/></svg></button>
+    </div>
+    <p class="hint full" style="margin:-6px 0 0" data-t="toH"></p>
     <fieldset class="full"><legend data-t="when"></legend>
       <div class="pair dates"><input type="date" id="d1" required data-a="earliest"><span data-t="and"></span><input type="date" id="d2" required data-a="latest"></div>
       <p class="hint" data-t="whenH"></p></fieldset>
     <fieldset><legend data-t="trip"></legend>
-      <div class="row"><label class="check"><input type="radio" name="trip" value="r" checked><span data-t="ret"></span></label>
-      <label class="check"><input type="radio" name="trip" value="o"><span data-t="one"></span></label></div></fieldset>
+      <div class="seg"><label><input type="radio" name="trip" value="r" checked><span data-t="ret"></span></label>
+      <label><input type="radio" name="trip" value="o"><span data-t="one"></span></label></div></fieldset>
     <fieldset id="nights"><legend data-t="nights"></legend>
       <div class="pair"><input type="number" id="n1" min="1" max="180" value="7" required data-a="minN"><span data-t="toW"></span><input type="number" id="n2" min="1" max="180" value="10" required data-a="maxN"></div></fieldset>
     <div class="full"><label for="bags" data-t="bags"></label><select id="bags"><option value="0" data-t="b0"></option><option value="1" selected data-t="b1"></option><option value="2" data-t="b2"></option></select><p class="hint" data-t="bagsH"></p></div>
@@ -93,9 +162,9 @@ footer{color:var(--soft);font-size:.92rem;padding-bottom:40px}
 <script>
 "use strict";
 const T={
-en:{title:"Find a cheap flight",from:"From",fromP:"City, e.g. Amsterdam",to:"To",toP:"Anywhere",toH:"A city, a country, or “Europe”. Leave empty to see the cheapest places.",when:"I can leave between",and:"and",earliest:"Earliest departure",latest:"Latest departure",whenH:"The more days you allow, the better the price.",trip:"Trip",ret:"Return",one:"One way",nights:"Nights away",toW:"to",minN:"Fewest nights",maxN:"Most nights",bags:"Bags per adult",b0:"Only a small bag under the seat",b1:"A cabin bag",b2:"A cabin bag and a checked suitcase",bagsH:"Prices include these bags, so there are fewer surprises later.",more:"People and more options",adults:"Adults",kids:"Children 2–11",cur:"Currency",direct:"Direct flights only",self:"Include separate-ticket connections",selfH:"Sometimes cheaper, but if you miss a connection you may have to buy a new ticket.",go:"Find flights",busy:"Looking for flights. This takes a few seconds.",none:"No flights found. Check the spelling of the cities, or try more days or fewer limits.",err:"The flight search didn’t answer. Check your internet connection and try again in a minute.",wait:"The flight service is busy. I’m trying again, this can take up to a minute.",partial:"Some dates (marked “?”) couldn’t be checked, so there may be something cheaper. Wait a minute and search again.",busyE:"The flight service is very busy. Please wait a minute and search again.",guess:"I searched from {a} to {b}. If that is the wrong place, type the airport code instead, e.g. SJO.",dates:"The last date must be after the first one, and neither can be in the past.",nightsE:"The most nights can’t be lower than the fewest nights.",best:"The cheapest is {p}",bestSub:"{a} to {b}, leaving {d}",bestRet:", back {d}",save:"That is {p} less than the cheapest flight on the dearest dates below.",easier:"For {p} more you can travel {h} less. See “Easier trip” below.",places:"Cheapest places from {a}",placesSub:"One flight per city, cheapest first.",byDate:"Cheapest price by departure date",byDateH:"Tap dates to see only those flights.",flights:"Flights",cheapest:"Cheapest",easy:"Easier trip",total:"total for {n} people",onep:"for 1 person",out:"Out",back:"Back",direct1:"direct",stop:"1 stop",stops:"{n} stops",via:"via {c}",incl:"Included: ",small:"small bag",cabin:"cabin bag",hold:"checked suitcase",wLong:"{h} wait in {c}",wNight:"Overnight wait in {c} ({h})",wTight:"Tight connection in {c}: only {h}",wAir:"Change of airport in {c}",wHome:"You leave from {a} but come back to {b}, a different airport",wDest:"You arrive at {a} but fly home from {b}, a different airport",wSelf:"This search allows separate tickets. Check the connection rules before you pay.",book:"See on Kiwi.com",google:"Compare on Google Flights",datesBtn:"Find the best dates",ask:"Ask Claude about this flight",q1:"What extra fees could I pay?",q2:"What if I need to change or cancel?",q3:"Are there any promo codes?",qA:"I am looking at this flight: {f}. ",qe1:"List the likely extra fees (bags, seats, check-in) using the airline’s current rules, and tell me how to avoid each one.",qe2:"Explain the change, cancellation and refund rules in simple words, and how much money I could lose. Use current sources.",qe3:"Search for promo codes or sales that apply. Only show ones with a source and an expiry date you can verify.",foot:"Prices come live from Kiwi.com and can change at any moment. Before paying, check the same flight on the airline’s own website: it is often easier to change or refund there."},
-pt:{title:"Encontre um voo barato",from:"De",fromP:"Cidade, ex.: São Paulo",to:"Para",toP:"Qualquer lugar",toH:"Uma cidade, um país ou “Europa”. Deixe vazio para ver os lugares mais baratos.",when:"Posso viajar entre",and:"e",earliest:"Primeira data de ida",latest:"Última data de ida",whenH:"Quanto mais dias possíveis, melhor o preço.",trip:"Viagem",ret:"Ida e volta",one:"Só ida",nights:"Noites fora",toW:"a",minN:"Mínimo de noites",maxN:"Máximo de noites",bags:"Bagagem por adulto",b0:"Só uma bolsa pequena embaixo do assento",b1:"Uma mala de mão",b2:"Uma mala de mão e uma mala despachada",bagsH:"Os preços já incluem essas malas, para evitar surpresas.",more:"Passageiros e mais opções",adults:"Adultos",kids:"Crianças 2–11",cur:"Moeda",direct:"Só voos diretos",self:"Incluir conexões com passagens separadas",selfH:"Às vezes é mais barato, mas se perder a conexão talvez precise comprar outra passagem.",go:"Buscar voos",busy:"Buscando voos. Leva alguns segundos.",none:"Nenhum voo encontrado. Confira o nome das cidades ou tente mais dias e menos limites.",err:"A busca de voos não respondeu. Confira a internet e tente de novo em um minuto.",wait:"O serviço de voos está ocupado. Estou tentando de novo, pode levar até um minuto.",partial:"Algumas datas (marcadas com “?”) não puderam ser verificadas, então pode haver algo mais barato. Espere um minuto e busque de novo.",busyE:"O serviço de voos está muito ocupado. Espere um minuto e busque de novo.",guess:"Busquei de {a} para {b}. Se não for o lugar certo, digite o código do aeroporto, ex.: SJO.",dates:"A última data deve ser depois da primeira, e nenhuma pode estar no passado.",nightsE:"O máximo de noites não pode ser menor que o mínimo.",best:"O mais barato custa {p}",bestSub:"{a} para {b}, ida {d}",bestRet:", volta {d}",save:"São {p} a menos que o voo mais barato nas datas mais caras abaixo.",easier:"Por {p} a mais, a viagem fica {h} mais curta. Veja “Viagem mais fácil” abaixo.",places:"Lugares mais baratos saindo de {a}",placesSub:"Um voo por cidade, do mais barato ao mais caro.",byDate:"Menor preço por data de ida",byDateH:"Toque nas datas para ver só esses voos.",flights:"Voos",cheapest:"Mais barato",easy:"Viagem mais fácil",total:"total para {n} pessoas",onep:"para 1 pessoa",out:"Ida",back:"Volta",direct1:"direto",stop:"1 parada",stops:"{n} paradas",via:"via {c}",incl:"Incluído: ",small:"bolsa pequena",cabin:"mala de mão",hold:"mala despachada",wLong:"Espera de {h} em {c}",wNight:"Espera durante a noite em {c} ({h})",wTight:"Conexão apertada em {c}: só {h}",wAir:"Troca de aeroporto em {c}",wHome:"Você sai de {a}, mas volta para {b}, outro aeroporto",wDest:"Você chega em {a}, mas volta saindo de {b}, outro aeroporto",wSelf:"Esta busca permite passagens separadas. Confira as regras da conexão antes de pagar.",book:"Ver no Kiwi.com",google:"Comparar no Google Flights",datesBtn:"Achar as melhores datas",ask:"Pergunte ao Claude sobre este voo",q1:"Que taxas extras posso pagar?",q2:"E se eu precisar mudar ou cancelar?",q3:"Existe algum cupom de desconto?",qA:"Estou vendo este voo: {f}. ",qe1:"Liste as taxas extras prováveis (malas, assentos, check-in) pelas regras atuais da companhia e diga como evitar cada uma.",qe2:"Explique em palavras simples as regras de alteração, cancelamento e reembolso e quanto dinheiro posso perder. Use fontes atuais.",qe3:"Procure cupons ou promoções que se apliquem. Mostre só os que têm fonte e data de validade verificáveis.",foot:"Os preços vêm ao vivo do Kiwi.com e podem mudar a qualquer momento. Antes de pagar, veja o mesmo voo no site da companhia aérea: lá costuma ser mais fácil alterar ou pedir reembolso."},
-de:{title:"Günstige Flüge finden",from:"Von",fromP:"Stadt, z. B. München",to:"Nach",toP:"Egal wohin",toH:"Eine Stadt, ein Land oder „Europa“. Leer lassen, um die günstigsten Ziele zu sehen.",when:"Ich kann abfliegen zwischen",and:"und",earliest:"Frühester Abflug",latest:"Spätester Abflug",whenH:"Je mehr Tage möglich sind, desto besser der Preis.",trip:"Reise",ret:"Hin und zurück",one:"Nur Hinflug",nights:"Nächte vor Ort",toW:"bis",minN:"Mindestens Nächte",maxN:"Höchstens Nächte",bags:"Gepäck pro Erwachsenem",b0:"Nur eine kleine Tasche unter dem Sitz",b1:"Ein Handgepäckkoffer",b2:"Ein Handgepäckkoffer und ein Aufgabekoffer",bagsH:"Die Preise enthalten dieses Gepäck, damit es keine Überraschungen gibt.",more:"Reisende und weitere Optionen",adults:"Erwachsene",kids:"Kinder 2–11",cur:"Währung",direct:"Nur Direktflüge",self:"Umstiege mit getrennten Tickets einbeziehen",selfH:"Manchmal günstiger, aber bei verpasstem Anschluss brauchen Sie eventuell ein neues Ticket.",go:"Flüge suchen",busy:"Flüge werden gesucht. Das dauert ein paar Sekunden.",none:"Keine Flüge gefunden. Prüfen Sie die Städtenamen oder versuchen Sie mehr Tage und weniger Einschränkungen.",err:"Die Flugsuche hat nicht geantwortet. Prüfen Sie die Internetverbindung und versuchen Sie es in einer Minute erneut.",wait:"Der Flugdienst ist ausgelastet. Ich versuche es erneut, das kann bis zu einer Minute dauern.",partial:"Einige Tage (mit „?“) konnten nicht geprüft werden, es könnte also etwas Günstigeres geben. Warten Sie eine Minute und suchen Sie erneut.",busyE:"Der Flugdienst ist sehr ausgelastet. Bitte warten Sie eine Minute und suchen Sie erneut.",guess:"Gesucht wurde von {a} nach {b}. Falls das der falsche Ort ist, geben Sie den Flughafencode ein, z. B. SJO.",dates:"Das letzte Datum muss nach dem ersten liegen, und keines darf in der Vergangenheit sein.",nightsE:"Die Höchstzahl der Nächte darf nicht kleiner als die Mindestzahl sein.",best:"Am günstigsten: {p}",bestSub:"{a} nach {b}, Hinflug {d}",bestRet:", Rückflug {d}",save:"Das sind {p} weniger als der günstigste Flug an den teuersten Tagen unten.",easier:"Für {p} mehr sind Sie {h} kürzer unterwegs. Siehe „Bequemer“ unten.",places:"Günstigste Ziele ab {a}",placesSub:"Ein Flug pro Stadt, der günstigste zuerst.",byDate:"Günstigster Preis nach Abflugdatum",byDateH:"Tippen Sie auf Tage, um nur diese Flüge zu sehen.",flights:"Flüge",cheapest:"Am günstigsten",easy:"Bequemer",total:"gesamt für {n} Personen",onep:"für 1 Person",out:"Hin",back:"Zurück",direct1:"direkt",stop:"1 Stopp",stops:"{n} Stopps",via:"über {c}",incl:"Enthalten: ",small:"kleine Tasche",cabin:"Handgepäck",hold:"Aufgabekoffer",wLong:"{h} Wartezeit in {c}",wNight:"Wartezeit über Nacht in {c} ({h})",wTight:"Knapper Anschluss in {c}: nur {h}",wAir:"Flughafenwechsel in {c}",wHome:"Abflug ab {a}, Rückkehr nach {b}, einem anderen Flughafen",wDest:"Ankunft in {a}, Rückflug ab {b}, einem anderen Flughafen",wSelf:"Diese Suche erlaubt getrennte Tickets. Prüfen Sie vor dem Bezahlen die Umsteigeregeln.",book:"Auf Kiwi.com ansehen",google:"Mit Google Flights vergleichen",datesBtn:"Beste Reisetage finden",ask:"Claude zu diesem Flug fragen",q1:"Welche Zusatzkosten gibt es?",q2:"Was, wenn ich umbuchen oder stornieren muss?",q3:"Gibt es Rabattcodes?",qA:"Ich sehe mir diesen Flug an: {f}. ",qe1:"Nenne die wahrscheinlichen Zusatzkosten (Gepäck, Sitzplatz, Check-in) nach den aktuellen Regeln der Airline und wie ich sie vermeide.",qe2:"Erkläre in einfachen Worten die Regeln für Umbuchung, Stornierung und Erstattung und wie viel Geld ich verlieren könnte. Nutze aktuelle Quellen.",qe3:"Suche passende Rabattcodes oder Aktionen. Zeige nur solche mit Quelle und überprüfbarem Ablaufdatum.",foot:"Die Preise kommen live von Kiwi.com und können sich jederzeit ändern. Prüfen Sie vor dem Bezahlen denselben Flug auf der Website der Airline: Umbuchung und Erstattung sind dort oft einfacher."}};
+en:{title:"Find a cheap flight",from:"From",fromP:"City, e.g. Amsterdam",to:"To",toP:"Anywhere",toH:"A city, a country, or “Europe”. Leave empty to see the cheapest places.",when:"I can leave between",and:"and",earliest:"Earliest departure",latest:"Latest departure",whenH:"The more days you allow, the better the price.",trip:"Trip",ret:"Return",one:"One way",nights:"Nights away",toW:"to",minN:"Fewest nights",maxN:"Most nights",bags:"Bags per adult",b0:"Only a small bag",b1:"A cabin bag",b2:"Cabin bag and suitcase",bagsH:"Prices include these bags, so there are fewer surprises later.",more:"People and more options",adults:"Adults",kids:"Children 2–11",cur:"Currency",direct:"Direct flights only",self:"Include separate-ticket connections",selfH:"Sometimes cheaper, but if you miss a connection you may have to buy a new ticket.",go:"Find flights",busy:"Looking for flights. This takes a few seconds.",none:"No flights found. Check the spelling of the cities, or try more days or fewer limits.",err:"The flight search didn’t answer. Check your internet connection and try again in a minute.",wait:"The flight service is busy. I’m trying again, this can take up to a minute.",partial:"Some dates (marked “?”) couldn’t be checked, so there may be something cheaper. Wait a minute and search again.",busyE:"The flight service is very busy. Please wait a minute and search again.",guess:"I searched from {a} to {b}. If that is the wrong place, type the airport code instead, e.g. SJO.",dates:"The last date must be after the first one, and neither can be in the past.",nightsE:"The most nights can’t be lower than the fewest nights.",best:"The cheapest is {p}",bestSub:"{a} to {b}, leaving {d}",bestRet:", back {d}",save:"That is {p} less than the cheapest flight on the dearest dates below.",easier:"For {p} more you can travel {h} less. See “Easier trip” below.",places:"Cheapest places from {a}",placesSub:"One flight per city, cheapest first.",byDate:"Cheapest price by departure date",byDateH:"Tap dates to see only those flights.",flights:"Flights",cheapest:"Cheapest",easy:"Easier trip",total:"Total for {n} people",onep:"Total for 1 person",out:"Out",back:"Back",swapA:"Swap from and to",direct1:"Direct",stop:"1 stop",stops:"{n} stops",via:"via {c}",incl:"Included: ",small:"small bag",cabin:"cabin bag",hold:"checked suitcase",wLong:"{h} wait in {c}",wNight:"Overnight wait in {c} ({h})",wTight:"Tight connection in {c}: only {h}",wAir:"Change of airport in {c}",wHome:"You leave from {a} but come back to {b}, a different airport",wDest:"You arrive at {a} but fly home from {b}, a different airport",wSelf:"This search allows separate tickets. Check the connection rules before you pay.",book:"See this price on Kiwi.com",google:"Compare other flights",bookA:"Book with {a}",bookO:"Book outbound with {a}",bookR:"Book return with {a}",bookM:"See where to book",hintA:"Opens this exact flight on Google Flights. Press Continue next to “Book with {a}”. The airline’s price may differ a little, and extra bags are paid for on its site.",hintTwo:"Two different airlines, so this is two separate bookings. Check both prices before you pay for either.",hintM:"More than one airline is involved. Google Flights will show who sells it.",datesBtn:"Find the best dates",ask:"Ask Claude about this flight",q1:"What extra fees could I pay?",q2:"What if I need to change or cancel?",q3:"Are there any promo codes?",qA:"I am looking at this flight: {f}. ",qe1:"List the likely extra fees (bags, seats, check-in) using the airline’s current rules, and tell me how to avoid each one.",qe2:"Explain the change, cancellation and refund rules in simple words, and how much money I could lose. Use current sources.",qe3:"Search for promo codes or sales that apply. Only show ones with a source and an expiry date you can verify.",foot:"Prices come live from Kiwi.com, a travel agency, and can change at any moment. The airline’s own price may be a little higher or lower. Booking with the airline is usually easier if you need to change or cancel."},
+pt:{title:"Encontre um voo barato",from:"De",fromP:"Cidade, ex.: São Paulo",to:"Para",toP:"Qualquer lugar",toH:"Uma cidade, um país ou “Europa”. Deixe vazio para ver os lugares mais baratos.",when:"Posso viajar entre",and:"e",earliest:"Primeira data de ida",latest:"Última data de ida",whenH:"Quanto mais dias possíveis, melhor o preço.",trip:"Viagem",ret:"Ida e volta",one:"Só ida",nights:"Noites fora",toW:"a",minN:"Mínimo de noites",maxN:"Máximo de noites",bags:"Bagagem por adulto",b0:"Só uma bolsa pequena",b1:"Uma mala de mão",b2:"Mala de mão e despachada",bagsH:"Os preços já incluem essas malas, para evitar surpresas.",more:"Passageiros e mais opções",adults:"Adultos",kids:"Crianças 2–11",cur:"Moeda",direct:"Só voos diretos",self:"Incluir conexões com passagens separadas",selfH:"Às vezes é mais barato, mas se perder a conexão talvez precise comprar outra passagem.",go:"Buscar voos",busy:"Buscando voos. Leva alguns segundos.",none:"Nenhum voo encontrado. Confira o nome das cidades ou tente mais dias e menos limites.",err:"A busca de voos não respondeu. Confira a internet e tente de novo em um minuto.",wait:"O serviço de voos está ocupado. Estou tentando de novo, pode levar até um minuto.",partial:"Algumas datas (marcadas com “?”) não puderam ser verificadas, então pode haver algo mais barato. Espere um minuto e busque de novo.",busyE:"O serviço de voos está muito ocupado. Espere um minuto e busque de novo.",guess:"Busquei de {a} para {b}. Se não for o lugar certo, digite o código do aeroporto, ex.: SJO.",dates:"A última data deve ser depois da primeira, e nenhuma pode estar no passado.",nightsE:"O máximo de noites não pode ser menor que o mínimo.",best:"O mais barato custa {p}",bestSub:"{a} para {b}, ida {d}",bestRet:", volta {d}",save:"São {p} a menos que o voo mais barato nas datas mais caras abaixo.",easier:"Por {p} a mais, a viagem fica {h} mais curta. Veja “Viagem mais fácil” abaixo.",places:"Lugares mais baratos saindo de {a}",placesSub:"Um voo por cidade, do mais barato ao mais caro.",byDate:"Menor preço por data de ida",byDateH:"Toque nas datas para ver só esses voos.",flights:"Voos",cheapest:"Mais barato",easy:"Viagem mais fácil",total:"Total para {n} pessoas",onep:"Total para 1 pessoa",out:"Ida",back:"Volta",swapA:"Trocar origem e destino",direct1:"Direto",stop:"1 parada",stops:"{n} paradas",via:"via {c}",incl:"Incluído: ",small:"bolsa pequena",cabin:"mala de mão",hold:"mala despachada",wLong:"Espera de {h} em {c}",wNight:"Espera durante a noite em {c} ({h})",wTight:"Conexão apertada em {c}: só {h}",wAir:"Troca de aeroporto em {c}",wHome:"Você sai de {a}, mas volta para {b}, outro aeroporto",wDest:"Você chega em {a}, mas volta saindo de {b}, outro aeroporto",wSelf:"Esta busca permite passagens separadas. Confira as regras da conexão antes de pagar.",book:"Ver este preço no Kiwi.com",google:"Comparar outros voos",bookA:"Reservar com {a}",bookO:"Reservar ida com {a}",bookR:"Reservar volta com {a}",bookM:"Ver onde reservar",hintA:"Abre este voo exato no Google Flights. Toque em Continuar ao lado de {a}. O preço da companhia pode variar um pouco, e malas extras são pagas no site dela.",hintTwo:"São duas companhias, então são duas reservas separadas. Confira os dois preços antes de pagar qualquer uma.",hintM:"Mais de uma companhia participa. O Google Flights mostra quem vende.",datesBtn:"Achar as melhores datas",ask:"Pergunte ao Claude sobre este voo",q1:"Que taxas extras posso pagar?",q2:"E se eu precisar mudar ou cancelar?",q3:"Existe algum cupom de desconto?",qA:"Estou vendo este voo: {f}. ",qe1:"Liste as taxas extras prováveis (malas, assentos, check-in) pelas regras atuais da companhia e diga como evitar cada uma.",qe2:"Explique em palavras simples as regras de alteração, cancelamento e reembolso e quanto dinheiro posso perder. Use fontes atuais.",qe3:"Procure cupons ou promoções que se apliquem. Mostre só os que têm fonte e data de validade verificáveis.",foot:"Os preços vêm ao vivo do Kiwi.com, uma agência de viagens, e podem mudar a qualquer momento. O preço da própria companhia pode ser um pouco maior ou menor. Reservar com a companhia costuma facilitar se precisar alterar ou cancelar."},
+de:{title:"Günstige Flüge finden",from:"Von",fromP:"Stadt, z. B. München",to:"Nach",toP:"Egal wohin",toH:"Eine Stadt, ein Land oder „Europa“. Leer lassen, um die günstigsten Ziele zu sehen.",when:"Ich kann abfliegen zwischen",and:"und",earliest:"Frühester Abflug",latest:"Spätester Abflug",whenH:"Je mehr Tage möglich sind, desto besser der Preis.",trip:"Reise",ret:"Hin und zurück",one:"Nur Hinflug",nights:"Nächte vor Ort",toW:"bis",minN:"Mindestens Nächte",maxN:"Höchstens Nächte",bags:"Gepäck pro Erwachsenem",b0:"Nur eine kleine Tasche",b1:"Ein Handgepäckkoffer",b2:"Handgepäck und Aufgabekoffer",bagsH:"Die Preise enthalten dieses Gepäck, damit es keine Überraschungen gibt.",more:"Reisende und weitere Optionen",adults:"Erwachsene",kids:"Kinder 2–11",cur:"Währung",direct:"Nur Direktflüge",self:"Umstiege mit getrennten Tickets einbeziehen",selfH:"Manchmal günstiger, aber bei verpasstem Anschluss brauchen Sie eventuell ein neues Ticket.",go:"Flüge suchen",busy:"Flüge werden gesucht. Das dauert ein paar Sekunden.",none:"Keine Flüge gefunden. Prüfen Sie die Städtenamen oder versuchen Sie mehr Tage und weniger Einschränkungen.",err:"Die Flugsuche hat nicht geantwortet. Prüfen Sie die Internetverbindung und versuchen Sie es in einer Minute erneut.",wait:"Der Flugdienst ist ausgelastet. Ich versuche es erneut, das kann bis zu einer Minute dauern.",partial:"Einige Tage (mit „?“) konnten nicht geprüft werden, es könnte also etwas Günstigeres geben. Warten Sie eine Minute und suchen Sie erneut.",busyE:"Der Flugdienst ist sehr ausgelastet. Bitte warten Sie eine Minute und suchen Sie erneut.",guess:"Gesucht wurde von {a} nach {b}. Falls das der falsche Ort ist, geben Sie den Flughafencode ein, z. B. SJO.",dates:"Das letzte Datum muss nach dem ersten liegen, und keines darf in der Vergangenheit sein.",nightsE:"Die Höchstzahl der Nächte darf nicht kleiner als die Mindestzahl sein.",best:"Am günstigsten: {p}",bestSub:"{a} nach {b}, Hinflug {d}",bestRet:", Rückflug {d}",save:"Das sind {p} weniger als der günstigste Flug an den teuersten Tagen unten.",easier:"Für {p} mehr sind Sie {h} kürzer unterwegs. Siehe „Bequemer“ unten.",places:"Günstigste Ziele ab {a}",placesSub:"Ein Flug pro Stadt, der günstigste zuerst.",byDate:"Günstigster Preis nach Abflugdatum",byDateH:"Tippen Sie auf Tage, um nur diese Flüge zu sehen.",flights:"Flüge",cheapest:"Am günstigsten",easy:"Bequemer",total:"Gesamt für {n} Personen",onep:"Gesamt für 1 Person",out:"Hin",back:"Zurück",swapA:"Start und Ziel tauschen",direct1:"Direkt",stop:"1 Stopp",stops:"{n} Stopps",via:"über {c}",incl:"Enthalten: ",small:"kleine Tasche",cabin:"Handgepäck",hold:"Aufgabekoffer",wLong:"{h} Wartezeit in {c}",wNight:"Wartezeit über Nacht in {c} ({h})",wTight:"Knapper Anschluss in {c}: nur {h}",wAir:"Flughafenwechsel in {c}",wHome:"Abflug ab {a}, Rückkehr nach {b}, einem anderen Flughafen",wDest:"Ankunft in {a}, Rückflug ab {b}, einem anderen Flughafen",wSelf:"Diese Suche erlaubt getrennte Tickets. Prüfen Sie vor dem Bezahlen die Umsteigeregeln.",book:"Diesen Preis auf Kiwi.com ansehen",google:"Andere Flüge vergleichen",bookA:"Bei {a} buchen",bookO:"Hinflug bei {a} buchen",bookR:"Rückflug bei {a} buchen",bookM:"Buchungsmöglichkeiten ansehen",hintA:"Öffnet genau diesen Flug bei Google Flights. Tippen Sie neben {a} auf „Weiter“. Der Preis der Airline kann etwas abweichen, zusätzliches Gepäck zahlen Sie dort.",hintTwo:"Zwei verschiedene Airlines, also zwei getrennte Buchungen. Prüfen Sie beide Preise, bevor Sie eine bezahlen.",hintM:"Mehrere Airlines sind beteiligt. Google Flights zeigt, wer den Flug verkauft.",datesBtn:"Beste Reisetage finden",ask:"Claude zu diesem Flug fragen",q1:"Welche Zusatzkosten gibt es?",q2:"Was, wenn ich umbuchen oder stornieren muss?",q3:"Gibt es Rabattcodes?",qA:"Ich sehe mir diesen Flug an: {f}. ",qe1:"Nenne die wahrscheinlichen Zusatzkosten (Gepäck, Sitzplatz, Check-in) nach den aktuellen Regeln der Airline und wie ich sie vermeide.",qe2:"Erkläre in einfachen Worten die Regeln für Umbuchung, Stornierung und Erstattung und wie viel Geld ich verlieren könnte. Nutze aktuelle Quellen.",qe3:"Suche passende Rabattcodes oder Aktionen. Zeige nur solche mit Quelle und überprüfbarem Ablaufdatum.",foot:"Die Preise kommen live von Kiwi.com, einem Reisevermittler, und können sich jederzeit ändern. Der Preis der Airline kann etwas höher oder niedriger sein. Direkt bei der Airline sind Umbuchung und Stornierung meist einfacher."}};
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem("cff-"+k)}catch{return null}},set(k,v){try{localStorage.setItem("cff-"+k,v)}catch{}}};
 let lang="en",run=0,last=null;
@@ -190,6 +259,23 @@ async function search(want){
   }catch(e){console.error(e);if(me===run)say(t(e.busy?"busyE":"err"))}
   finally{if(me===run)$("go").disabled=false}
 }
+// Google Flights page for one exact trip, which hands over to the airline. The "tfs" value is an undocumented
+// protobuf, so if Google changes it this link is the first thing to check.
+function exactLink(legs,q){
+  const vi=n=>{const o=[];while(n>127){o.push(n&127|128);n=n>>>7}o.push(n);return o};
+  const I=(f,n)=>[...vi(f*8),...vi(n)],B=(f,b)=>[...vi(f*8+2),...vi(b.length),...b],S=(f,v)=>B(f,[...new TextEncoder().encode(v)]);
+  const leg=l=>B(3,[...S(2,l.departureTime.slice(0,10)),...l.segments.flatMap(s=>B(4,[...S(1,s.from),...S(2,s.departureTime.slice(0,10)),...S(3,s.to),...S(5,s.carrier),...S(6,s.flightNumber.slice(s.carrier.length))])),
+    ...B(13,[...I(1,1),...S(2,l.from)]),...B(14,[...I(1,1),...S(2,l.to)])]);
+  const b=[...I(1,28),...I(2,2),...legs.flatMap(leg),...Array(q.base.adults).fill(I(8,1)).flat(),...Array(q.base.children).fill(I(8,2)).flat(),...I(9,1),...I(14,1),...I(19,legs.length>1?1:2)];
+  return"https://www.google.com/travel/flights/booking?tfs="+btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")+"&curr="+q.base.currency+"&hl="+lang
+}
+// One airline: one booking. Different airline each way: one booking per direction. Mixed inside a leg: let Google list sellers.
+function booking(x,q){
+  const legs=[x.outbound,x.inbound].filter(Boolean),air=l=>[...new Set(l.segments.map(s=>s.carrierName))],all=[...new Set(legs.flatMap(air))];
+  if(all.length===1)return{links:[[t("bookA",{a:all[0]}),exactLink(legs,q)]],hint:t("hintA",{a:all[0]})};
+  if(legs.length===2&&legs.every(l=>air(l).length===1))return{links:[[t("bookO",{a:air(legs[0])[0]}),exactLink([legs[0]],q)],[t("bookR",{a:air(legs[1])[0]}),exactLink([legs[1]],q)]],hint:t("hintTwo")};
+  return{links:[[t("bookM"),exactLink(legs,q)]],hint:t("hintM")}
+}
 const time=x=>x.outbound.durationSeconds+(x.inbound?x.inbound.durationSeconds:0);
 function warnings(x,self){
   const w=[];
@@ -206,29 +292,37 @@ function warnings(x,self){
   if(self&&(x.outbound.stops||x.inbound&&x.inbound.stops))w.push(t("wSelf"));
   return[...new Set(w)]
 }
+const ICON={small:'<path d="M4 8h12l1 9H3zM7 8V6a3 3 0 0 1 6 0v2"/>',cabin:'<rect x="4" y="6" width="12" height="11" rx="2.5"/><path d="M8 6V3h4v3M8 9v5M12 9v5"/>',hold:'<rect x="2.500" y="6" width="15" height="11" rx="2.500"/><path d="M7 6V3.500h6V6M6.500 6v11M13.500 6v11"/>'};
+function icon(k){const e=h("span",{"aria-hidden":"true",style:"display:flex"});e.innerHTML='<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICON[k]+"</svg>";return e}
+function logos(l){return h("span",{class:"logos","aria-hidden":"true"},[...new Set(l.segments.map(s=>s.carrier))].slice(0,2).map(c=>{const w=h("span",{},h("img",{src:`https://images.kiwi.com/airlines/64x64/${encodeURIComponent(c)}.png`,alt:"",width:26,height:26,loading:"lazy"}));w.firstChild.addEventListener("error",()=>w.replaceChildren(h("small",{},c)));return w}))}
 function leg(name,l){
-  const via=l.segments.slice(0,-1).map(s=>s.toCity).join(", "),st=l.stops?(l.stops===1?t("stop"):t("stops",{n:l.stops}))+" "+t("via",{c:via}):t("direct1");
-  const nd=diff(l.departureTime.slice(0,10),l.arrivalTime.slice(0,10));
-  return h("div",{class:"leg"},h("b",{},`${name}: ${fmtD(l.departureTime)}, ${hm(l.departureTime)} – ${hm(l.arrivalTime)}${nd>0?" (+"+nd+")":""}`),
-    h("div",{},`${l.from} – ${l.to}, ${dur(l.durationSeconds)}, ${st}. ${[...new Set(l.segments.map(s=>s.carrierName))].join(", ")}`))
+  const sg=l.segments,nd=diff(l.departureTime.slice(0,10),l.arrivalTime.slice(0,10));
+  const st=l.stops?(l.stops===1?t("stop"):t("stops",{n:l.stops})):t("direct1");
+  const via=l.stops?t("via",{c:sg.slice(0,-1).map(s=>s.toCity).join(", ")})+" · ":"";
+  return h("div",{class:"leg"},h("p",{class:"legd"},`${name} · ${fmtD(l.departureTime)}`),
+    h("div",{class:"times"},h("b",{},hm(l.departureTime)),h("span",{class:"dots"}),logos(l),h("span",{class:"dots"}),h("b",{},hm(l.arrivalTime),nd>0&&h("sup",{},"+"+nd))),
+    h("div",{class:"ends"},h("span",{},l.from,h("small",{},sg[0].fromCity)),h("i",{},`${dur(l.durationSeconds)} · ${st}`),h("span",{},l.to,h("small",{},sg[sg.length-1].toCity))),
+    h("p",{class:"via"},via+[...new Set(sg.map(s=>s.carrierName))].join(", ")+" "+sg.map(s=>s.flightNumber).join(", ")))
 }
 function card(x,tag,o){
   const{q,many}=o,s0=x.outbound.segments[0],s1=lastSeg(x),c=q.base.currency,od=x.outbound.departureTime.slice(0,10),rd=x.inbound&&x.inbound.departureTime.slice(0,10);
-  const b=x.baggage||{},n=(k,w)=>b[k]?(b[k]>1?b[k]+" × ":"")+w:null,inc=[n("personalItem",t("small")),n("cabinBag",t("cabin")),n("checkedBag",t("hold"))].filter(Boolean).join(", ");
+  const b=x.baggage||{},n=(k,w,i)=>b[k]?h("li",{},icon(i),(b[k]>1?b[k]+" × ":"")+w):null,inc=[n("personalItem",t("small"),"small"),n("cabinBag",t("cabin"),"cabin"),n("checkedBag",t("hold"),"hold")].filter(Boolean);
   const w=warnings(x,q.self),same=!x.inbound||(x.inbound.to===x.outbound.from&&x.inbound.from===x.outbound.to);
+  const bk=booking(x,q);
   const g="https://www.google.com/travel/flights?curr="+c+"&hl="+lang+"&q="+encodeURIComponent(`${rd?"":"One way "}flights from ${same?x.outbound.from:s0.fromCity} to ${same?x.outbound.to:s1.toCity} on ${od}${rd?" through "+rd:""}`);
   const desc=`${s0.fromCity} – ${s1.toCity}, ${od}${rd?" / "+rd:""}, ${[x.outbound,x.inbound].filter(Boolean).flatMap(l=>l.segments).map(s=>s.carrierName+" "+s.flightNumber).join(", ")}, ${money(x.price,c)}`;
   const ask=k=>h("a",{class:"btn",target:"_blank",rel:"noopener",href:"https://claude.ai/new?q="+encodeURIComponent(t("qA",{f:desc})+t("qe"+k))},t("q"+k));
   const ok=/^https:\/\/([\w-]+\.)*kiwi\.com\//.test(x.bookingUrl||"");
-  return h("li",{class:"card"},tag&&h("span",{class:"tag"},tag),
-    h("div",{class:"head"},h("h4",{},many?`${s1.toCity}, ${s1.toCountry}`:`${s0.fromCity} – ${s1.toCity}`),
-      h("div",{class:"price"},money(x.price,c),h("small",{},q.people>1?t("total",{n:q.people}):t("onep")))),
+  return h("li",{class:"card"},
+    (many||tag)&&h("div",{class:"chead"},h("h4",{},many?`${s1.toCity}, ${s1.toCountry}`:`${s0.fromCity} – ${s1.toCity}`),tag&&h("span",{class:"tag"},tag)),
     leg(t("out"),x.outbound),x.inbound&&leg(t("back"),x.inbound),
-    inc&&h("p",{class:"bags"},t("incl")+inc),w.length?h("ul",{class:"warn"},w.map(s=>h("li",{},s))):null,
-    h("div",{class:"row acts"},many&&h("button",{class:"btn main",type:"button",onclick(){$("to").value=s1.toCity;search({country:s1.toCountry,code:x.outbound.to})}},t("datesBtn")),
-      ok&&h("a",{class:"btn"+(many?"":" main"),target:"_blank",rel:"noopener",href:x.bookingUrl},t("book")),
-      h("a",{class:"btn",target:"_blank",rel:"noopener",href:g},t("google"))),
-    h("details",{},h("summary",{},t("ask")),h("div",{class:"row"},[1,2,3].map(ask))))
+    inc.length?h("ul",{class:"bags","aria-label":t("incl").replace(/: $/,"")},inc):null,w.length?h("ul",{class:"warn"},w.map(s=>h("li",{},s))):null,
+    h("div",{class:"total"},h("span",{},q.people>1?t("total",{n:q.people}):t("onep")),h("b",{},money(x.price,c))),
+    h("div",{class:"acts"},many&&h("button",{class:"btn main",type:"button",onclick(){$("to").value=s1.toCity;search({country:s1.toCountry,code:x.outbound.to})}},t("datesBtn")),
+      bk.links.map(([n,u])=>h("a",{class:"btn"+(many?"":" main"),target:"_blank",rel:"noopener",href:u},n))),
+    h("p",{class:"hint"},bk.hint),
+    h("p",{class:"also"},h("a",{target:"_blank",rel:"noopener",href:g},t("google")),ok&&h("a",{target:"_blank",rel:"noopener",href:x.bookingUrl},t("book"))),
+    h("details",{class:"ask"},h("summary",{},t("ask")),h("div",{class:"row"},[1,2,3].map(ask))))
 }
 function draw(){
   if(!last)return;const o=last,c=o.q.base.currency,out=$("out"),first=o.list[0],s0=first.outbound.segments[0];
@@ -260,6 +354,7 @@ $("from").value=store.get("from")||"";
 const region=(navigator.language||"").split("-")[1];
 $("cur").value=store.get("cur")||{BR:"BRL",US:"USD",GB:"GBP",CH:"CHF"}[region]||"EUR";
 document.querySelectorAll("[name=trip]").forEach(r=>r.onchange=()=>{const o=r.value==="o"&&r.checked;$("nights").hidden=o;$("n1").disabled=$("n2").disabled=o});
+$("swap").onclick=()=>{const a=$("from").value;$("from").value=$("to").value;$("to").value=a};
 $("lang").onchange=e=>{store.set("lang",e.target.value);setLang(e.target.value)};
 $("f").onsubmit=e=>{e.preventDefault();$("from").value=$("from").value.trim();if($("f").reportValidity())search()};
 setLang(store.get("lang")||(navigator.language||"en").slice(0,2));
